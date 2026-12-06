@@ -46,7 +46,7 @@
     "antd": "^5.29.3",
     "canvas-confetti": "^1.9.4",
     "dayjs": "^1.11.23",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "immer": "^10.2.0",
     "lucide-react": "^0.577.0",
     "react": "^19.3.1",
