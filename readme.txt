@@ -2,9 +2,9 @@
 Contributors: bitpressadmin, akaioum
 Tags: email logs, smtp, email, gmail smtp, transactional email
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 
 Fix WordPress email delivery. Send through Gmail, Microsoft 365, SendGrid, Amazon SES, Brevo and more by API, OAuth, or SMTP, with fallback and logs.
@@ -192,6 +192,9 @@ Delivery counts stay separate from send acceptance: an email counts as delivered
 5. Preview of email log
 
 == Changelog ==
+
+= 2.0.2 (20 Dec, 2026) =
+* Tested with WordPress 7.2.
 
 = 2.0.1 (07 Nov, 2026) =
 * Fix: Accented and non-Latin text (for example Bengali, Arabic, Chinese, emoji) no longer arrives garbled; emails use the site's character set again, as WordPress does.
