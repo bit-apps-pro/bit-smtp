@@ -90,30 +90,6 @@ class MailConfigService
     }
 
     /**
-     * Persist config from legacy shape (preserve existing password if incoming is empty).
-     *
-     * @param array<string,mixed> $flat
-     */
-    public function saveFromLegacy(array $flat): bool
-    {
-        $v2        = MailSettingsSerializer::fromLegacyShape($flat, $this->load());
-        $sanitized = MailSettingsSanitizer::sanitize($v2);
-        $stored    = $this->store(MailSettings::fromArray($sanitized));
-
-        $this->reload();
-
-        return $stored;
-    }
-
-    /**
-     * @return array<string,mixed> Legacy flat shape with PLAINTEXT password for the legacy route.
-     */
-    public function toLegacyShape(): array
-    {
-        return MailSettingsSerializer::toLegacyShape($this->load());
-    }
-
-    /**
      * V2 API read shape (masked credentials + alerts revision/delivery status).
      *
      * @return array<string,mixed>

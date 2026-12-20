@@ -195,6 +195,8 @@ Delivery counts stay separate from send acceptance: an email counts as delivered
 
 = 2.0.2 (20 Dec, 2026) =
 * Tested with WordPress 7.2.
+* Fix: Requests without permission now get HTTP 401 or 403, not 400.
+* Removed: Two old, unused settings endpoints (mail/config/get and mail/config/save). One could replace all connections with one, the other returned the SMTP password. Scripts that called them now get 404.
 
 = 2.0.1 (07 Nov, 2026) =
 * Fix: Accented and non-Latin text (for example Bengali, Arabic, Chinese, emoji) no longer arrives garbled; emails use the site's character set again, as WordPress does.

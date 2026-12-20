@@ -20,8 +20,6 @@ use BitApps\SMTP\HTTP\Controllers\SMTPController;
 use BitApps\SMTP\HTTP\Controllers\TelemetryController;
 
 Route::group(function () {
-    Route::post('mail/config/save', [SMTPController::class, 'saveMailConfig']);
-    Route::get('mail/config/get', [SMTPController::class, 'index']);
     Route::post('mail/send-test', [SMTPController::class, 'sendTestEmail']);
     Route::post('mail/resend', [SMTPController::class, 'resend']);
     Route::post('mail/resend-edit', [SMTPController::class, 'resendEdit']);

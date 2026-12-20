@@ -4,6 +4,7 @@ namespace BitApps\SMTP\HTTP\Controllers;
 
 use BitApps\SMTP\Deps\BitApps\WPKit\Http\Response;
 use BitApps\SMTP\Deps\BitApps\WPKit\Utils\Capabilities;
+use BitApps\SMTP\HTTP\AccessDenied;
 use BitApps\SMTP\HTTP\Requests\NotificationTestRequest;
 use BitApps\SMTP\Mail\Config\AlertChannelSettings;
 use BitApps\SMTP\Mail\Exceptions\InvalidAlertChannelException;
@@ -22,7 +23,7 @@ final class NotificationController
     public function test(NotificationTestRequest $request): Response
     {
         if (!Capabilities::check('manage_options')) {
-            return Response::error([])->message(__('Unauthorized', 'bit-smtp'));
+            return AccessDenied::response();
         }
 
         $data    = $request->validated();

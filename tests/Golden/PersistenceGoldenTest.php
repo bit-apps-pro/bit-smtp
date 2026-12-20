@@ -66,11 +66,4 @@ final class PersistenceGoldenTest extends GoldenTestCase
         $settings = MailSettings::fromArray(MailSettingsMigrator::migrate(self::LEGACY_V1));
         $this->assertMatchesGolden(MailSettingsSerializer::toApiShape($settings), 'persistence_api_masked');
     }
-
-    public function testLegacyFlatRoundTripGolden(): void
-    {
-        $settings = MailSettings::fromArray(MailSettingsMigrator::migrate(self::LEGACY_V1));
-        $flat     = MailSettingsSerializer::toLegacyShape($settings);
-        $this->assertMatchesGolden($flat, 'persistence_legacy_flat');
-    }
 }

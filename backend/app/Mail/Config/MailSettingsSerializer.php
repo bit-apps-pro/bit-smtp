@@ -30,62 +30,6 @@ class MailSettingsSerializer
         'discord'  => [],
     ];
 
-    public static function toLegacyShape(MailSettings $s): array
-    {
-        $conn = $s->defaultConnection();
-
-        if ($conn === null) {
-            return [
-                'status'             => false,
-                'from_email_address' => '',
-                'from_name'          => '',
-                're_email_address'   => '',
-                'smtp_host'          => '',
-                'encryption'         => 'none',
-                'port'               => 0,
-                'smtp_auth'          => false,
-                'smtp_debug'         => false,
-                'smtp_user_name'     => '',
-                'smtp_password'      => '',
-            ];
-        }
-
-        return [
-            'status'             => $conn->isEnabled(),
-            'from_email_address' => $conn->getFromEmail(),
-            'from_name'          => $conn->getFromName(),
-            're_email_address'   => $conn->getReplyToEmail(),
-            'smtp_host'          => $conn->setting('host', ''),
-            'encryption'         => $conn->setting('encryption', 'none'),
-            'port'               => (int) $conn->setting('port', 0),
-            'smtp_auth'          => (bool) $conn->setting('auth', false),
-            'smtp_debug'         => (bool) $conn->setting('smtp_debug', false),
-            'smtp_user_name'     => $conn->setting('username', ''),
-            'smtp_password'      => $conn->getCredentials()['password']['value'] ?? '',
-        ];
-    }
-
-    /**
-     * Convert legacy shape to v2; preserve existing password if omitted or null.
-     */
-    public static function fromLegacyShape(array $flat, ?MailSettings $current = null): array
-    {
-        $v2 = MailSettingsMigrator::migrate($flat);
-
-        $incoming = (string) ($flat['smtp_password'] ?? '');
-        if ($incoming === '' && $current !== null) {
-            $existingConn = $current->defaultConnection();
-            if ($existingConn !== null) {
-                $existing = $existingConn->getCredentials()['password']['value'] ?? '';
-                if ($existing !== '' && isset($v2['connections'][0])) {
-                    $v2['connections'][0]['credentials']['password']['value'] = $existing;
-                }
-            }
-        }
-
-        return $v2;
-    }
-
     public static function toApiShape(MailSettings $s): array
     {
         $data                       = $s->toArray();

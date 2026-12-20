@@ -97,6 +97,7 @@ final class NotificationControllerTest extends BaseUnitTestCase
     public function testItRejectsRequestsWithoutAdminCapability(): void
     {
         Functions\when('current_user_can')->justReturn(false);
+        Functions\when('rest_authorization_required_code')->justReturn(403);
         $channel = $this->channel();
         $channel->shouldNotReceive('send');
         $request = Mockery::mock(NotificationTestRequest::class);
@@ -105,6 +106,7 @@ final class NotificationControllerTest extends BaseUnitTestCase
         (new NotificationController($this->tester($channel)))->test($request);
 
         $this->assertSame(Response::ERROR, Response::getStatus());
+        $this->assertSame(403, Response::getHttpStatusCode());
     }
 
     /**

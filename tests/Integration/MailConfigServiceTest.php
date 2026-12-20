@@ -91,110 +91,20 @@ final class MailConfigServiceTest extends IntegrationTestCase
         $this->assertArrayNotHasKey('schema_version', Config::getOption('options'));
     }
 
-    public function testSaveFromLegacyPersistsV2Schema(): void
-    {
-        $this->storeOptions(['status' => true, 'smtp_host' => 'legacy.example.org']);
-
-        $this->freshService()->saveFromLegacy([
-            'status'    => true,
-            'smtp_host' => 'saved.example.org',
-            'port'      => 587,
-        ]);
-
-        $stored = Config::getOption('options');
-        $this->assertSame(2, $stored['schema_version']);
-        $this->assertSame('saved.example.org', $stored['connections'][0]['settings']['host']);
-    }
-
     public function testLegacyBackupIsCreatedOnceAndNeverOverwritten(): void
     {
         $legacy = ['status' => true, 'smtp_host' => 'original.example.org', 'port' => 25];
         $this->storeOptions($legacy);
 
         $service = $this->freshService();
-        $service->saveFromLegacy(['status' => true, 'smtp_host' => 'first.example.org']);
+        $service->saveSettings($this->v2SettingsArray('conn_1', 'first-secret'));
 
         $backup = Config::getOption(self::LEGACY_BACKUP_OPTION);
         $this->assertSame($legacy, $backup);
 
-        $service->saveFromLegacy(['status' => true, 'smtp_host' => 'second.example.org']);
+        $service->saveSettings($this->v2SettingsArray('conn_1', 'second-secret'));
 
         $this->assertSame($legacy, Config::getOption(self::LEGACY_BACKUP_OPTION));
-    }
-
-    public function testToLegacyShapeReturnsAllKeysWithPlaintextPassword(): void
-    {
-        $this->storeOptions([
-            'status'             => true,
-            'from_email_address' => 'from@example.org',
-            'from_name'          => 'From Name',
-            're_email_address'   => 'reply@example.org',
-            'smtp_host'          => 'smtp.example.org',
-            'encryption'         => 'ssl',
-            'port'               => 465,
-            'smtp_auth'          => true,
-            'smtp_debug'         => true,
-            'smtp_user_name'     => 'mailer',
-            'smtp_password'      => 'plaintext-secret',
-        ]);
-
-        $legacy = $this->freshService()->toLegacyShape();
-
-        $expectedKeys = [
-            'status', 'from_email_address', 'from_name', 're_email_address', 'smtp_host',
-            'encryption', 'port', 'smtp_auth', 'smtp_debug', 'smtp_user_name', 'smtp_password',
-        ];
-        $this->assertSame($expectedKeys, array_keys($legacy));
-        $this->assertCount(11, $legacy);
-        $this->assertSame('plaintext-secret', $legacy['smtp_password']);
-    }
-
-    /**
-     * A cold service (rebuilt per request) reloads the stored secret from the DB.
-     */
-    public function testEmptyPasswordPreservesStoredSecret(): void
-    {
-        $this->freshService()->saveFromLegacy([
-            'status'         => true,
-            'smtp_host'      => 'smtp.example.org',
-            'smtp_auth'      => true,
-            'smtp_user_name' => 'mailer',
-            'smtp_password'  => 'keep-me',
-        ]);
-
-        $this->freshService()->saveFromLegacy([
-            'status'         => true,
-            'smtp_host'      => 'smtp.example.org',
-            'smtp_auth'      => true,
-            'smtp_user_name' => 'mailer',
-            'smtp_password'  => '',
-        ]);
-
-        $this->assertSame('keep-me', $this->freshService()->toLegacyShape()['smtp_password']);
-    }
-
-    /**
-     * A nullable smtp_password must not wipe the stored secret.
-     */
-    public function testNullPasswordPreservesStoredSecret(): void
-    {
-        $this->freshService()->saveFromLegacy([
-            'status'         => true,
-            'smtp_host'      => 'smtp.example.org',
-            'smtp_auth'      => true,
-            'smtp_user_name' => 'mailer',
-            'smtp_password'  => 'keep-me',
-        ]);
-
-        $this->freshService()->saveFromLegacy([
-            'status'         => true,
-            'smtp_host'      => 'smtp.example.org',
-            'smtp_auth'      => true,
-            'smtp_user_name' => 'mailer',
-            'smtp_password'  => null,
-        ]);
-
-        $this->assertSame('keep-me', $this->freshService()->toLegacyShape()['smtp_password']);
     }
 
     /**
@@ -249,18 +159,6 @@ final class MailConfigServiceTest extends IntegrationTestCase
         $loaded = $this->freshService()->load()->getConnections()->byId('conn_1');
         $this->assertNotNull($loaded);
         $this->assertSame('real-secret', $loaded->getCredentials()['password']['value']);
-    }
-
-    public function testApiShapeMasksAndLegacyShapeDecryptsAfterEncryptedSave(): void
-    {
-        $service = $this->freshService();
-        $service->saveSettings($this->v2SettingsArray('conn_1', 'legacy-secret'));
-
-        $api = $this->freshService()->apiSettings();
-        $this->assertSame('********', $api['connections'][0]['credentials']['password']['value']);
-
-        $legacy = $this->freshService()->toLegacyShape();
-        $this->assertSame('legacy-secret', $legacy['smtp_password']);
     }
 
     public function testFailureWebhookSecretsAreEncryptedMaskedAndPreservedOnSave(): void

@@ -8,7 +8,7 @@ use BitApps\SMTP\Deps\BitApps\WPKit\Hooks\Hooks;
 use BitApps\SMTP\Deps\BitApps\WPKit\Http\Request\Request;
 use BitApps\SMTP\Deps\BitApps\WPKit\Http\Response;
 use BitApps\SMTP\Deps\BitApps\WPKit\Utils\Capabilities;
-use BitApps\SMTP\HTTP\Requests\MailConfigStoreRequest;
+use BitApps\SMTP\HTTP\AccessDenied;
 use BitApps\SMTP\HTTP\Requests\MailTestRequest;
 use BitApps\SMTP\HTTP\Requests\ResendEditRequest;
 use BitApps\SMTP\HTTP\Services\LogBodyRedactor;
@@ -23,27 +23,13 @@ use Throwable;
 
 class SMTPController
 {
-    public function index()
-    {
-        return Response::success([
-            'mailConfig' => Plugin::instance()->mailConfigService()->toLegacyShape(),
-        ]);
-    }
-
-    public function saveMailConfig(MailConfigStoreRequest $request)
-    {
-        Plugin::instance()->mailConfigService()->saveFromLegacy($request->validated());
-
-        return Response::success(__('SMTP config saved successfully', 'bit-smtp'));
-    }
-
     /**
      * Send an admin test email through routing + failover, or through one chosen connection, and report who sent it.
      */
     public function sendTestEmail(MailTestRequest $request)
     {
         if (!Capabilities::check('manage_options')) {
-            return Response::error([])->message(__('Unauthorized', 'bit-smtp'));
+            return AccessDenied::response();
         }
 
         $data       = $request->validated();
@@ -91,7 +77,7 @@ class SMTPController
     public function resend(Request $request)
     {
         if (!Capabilities::check('manage_options')) {
-            return Response::error([])->message('unauthorized access');
+            return AccessDenied::response();
         }
 
         $validatedIds = array_map(function ($id) {
@@ -141,7 +127,7 @@ class SMTPController
     public function resendEdit(ResendEditRequest $request): Response
     {
         if (!Capabilities::check('manage_options')) {
-            return Response::error([])->message('unauthorized access');
+            return AccessDenied::response();
         }
 
         $data = $request->validated();

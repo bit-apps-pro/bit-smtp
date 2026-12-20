@@ -6,6 +6,7 @@ use BitApps\SMTP\Deps\BitApps\WPKit\Http\Client\HttpClient;
 use BitApps\SMTP\Deps\BitApps\WPKit\Http\Request\Request;
 use BitApps\SMTP\Deps\BitApps\WPKit\Http\Response;
 use BitApps\SMTP\Deps\BitApps\WPKit\Utils\Capabilities;
+use BitApps\SMTP\HTTP\AccessDenied;
 use BitApps\SMTP\HTTP\Services\MailConfigService;
 use BitApps\SMTP\Mail\Connections\Connection;
 use BitApps\SMTP\Mail\Contracts\OAuth2ProviderInterface;
@@ -66,7 +67,7 @@ class OAuthController
     public function authorize(Request $request)
     {
         if (!Capabilities::check('manage_options')) {
-            return Response::error([])->message(__('Unauthorized', 'bit-smtp'));
+            return AccessDenied::response();
         }
 
         $connectionId = (string) $request->get('connection_id', '');
@@ -113,7 +114,7 @@ class OAuthController
     public function disconnect(Request $request)
     {
         if (!Capabilities::check('manage_options')) {
-            return Response::error([])->message(__('Unauthorized', 'bit-smtp'));
+            return AccessDenied::response();
         }
 
         $connectionId = (string) $request->get('connection_id', '');

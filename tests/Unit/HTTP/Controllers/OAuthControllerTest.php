@@ -123,11 +123,13 @@ class OAuthControllerTest extends BaseUnitTestCase
     public function testAuthorizeRejectsWhenCapabilityMissing(): void
     {
         Functions\when('current_user_can')->justReturn(false);
+        Functions\when('rest_authorization_required_code')->justReturn(403);
         $this->config->shouldNotReceive('connectionById');
 
         $this->controller->authorize($this->request(['connection_id' => 'conn_1', 'provider' => 'gmail']));
 
         $this->assertSame(Response::ERROR, Response::getStatus());
+        $this->assertSame(403, Response::getHttpStatusCode());
     }
 
     public function testAuthorizeRejectsUnknownProvider(): void
@@ -347,11 +349,13 @@ class OAuthControllerTest extends BaseUnitTestCase
     public function testDisconnectRejectsWhenCapabilityMissing(): void
     {
         Functions\when('current_user_can')->justReturn(false);
+        Functions\when('rest_authorization_required_code')->justReturn(403);
         $this->config->shouldNotReceive('disconnectOAuth');
 
         $this->controller->disconnect($this->request(['connection_id' => 'conn_1']));
 
         $this->assertSame(Response::ERROR, Response::getStatus());
+        $this->assertSame(403, Response::getHttpStatusCode());
     }
 
     public function testDisconnectReturnsErrorForUnknownConnection(): void

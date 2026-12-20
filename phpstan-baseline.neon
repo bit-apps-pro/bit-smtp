@@ -176,19 +176,7 @@ parameters:
 
 
 		-
-			message: '#^Method BitApps\\SMTP\\HTTP\\Controllers\\SMTPController\:\:index\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: backend/app/HTTP/Controllers/SMTPController.php
-
-		-
 			message: '#^Method BitApps\\SMTP\\HTTP\\Controllers\\SMTPController\:\:resend\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: backend/app/HTTP/Controllers/SMTPController.php
-
-		-
-			message: '#^Method BitApps\\SMTP\\HTTP\\Controllers\\SMTPController\:\:saveMailConfig\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: backend/app/HTTP/Controllers/SMTPController.php
@@ -276,18 +264,6 @@ parameters:
 			identifier: missingType.return
 			count: 1
 			path: backend/app/HTTP/Requests/DeleteLogRequest.php
-
-		-
-			message: '#^Method BitApps\\SMTP\\HTTP\\Requests\\MailConfigStoreRequest\:\:messages\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: backend/app/HTTP/Requests/MailConfigStoreRequest.php
-
-		-
-			message: '#^Method BitApps\\SMTP\\HTTP\\Requests\\MailConfigStoreRequest\:\:rules\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: backend/app/HTTP/Requests/MailConfigStoreRequest.php
 
 		-
 			message: '#^Method BitApps\\SMTP\\HTTP\\Requests\\MailSettingsSaveRequest\:\:messages\(\) has no return type specified\.$#'
@@ -578,25 +554,7 @@ parameters:
 			path: backend/app/Mail/Config/MailSettingsMigrator.php
 
 		-
-			message: '#^Method BitApps\\SMTP\\Mail\\Config\\MailSettingsSerializer\:\:fromLegacyShape\(\) has parameter \$flat with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: backend/app/Mail/Config/MailSettingsSerializer.php
-
-		-
-			message: '#^Method BitApps\\SMTP\\Mail\\Config\\MailSettingsSerializer\:\:fromLegacyShape\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: backend/app/Mail/Config/MailSettingsSerializer.php
-
-		-
 			message: '#^Method BitApps\\SMTP\\Mail\\Config\\MailSettingsSerializer\:\:toApiShape\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: backend/app/Mail/Config/MailSettingsSerializer.php
-
-		-
-			message: '#^Method BitApps\\SMTP\\Mail\\Config\\MailSettingsSerializer\:\:toLegacyShape\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: backend/app/Mail/Config/MailSettingsSerializer.php

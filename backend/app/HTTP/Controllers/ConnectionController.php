@@ -4,6 +4,7 @@ namespace BitApps\SMTP\HTTP\Controllers;
 
 use BitApps\SMTP\Deps\BitApps\WPKit\Http\Response;
 use BitApps\SMTP\Deps\BitApps\WPKit\Utils\Capabilities;
+use BitApps\SMTP\HTTP\AccessDenied;
 use BitApps\SMTP\HTTP\Requests\ConnectionDeleteRequest;
 use BitApps\SMTP\HTTP\Requests\ConnectionSaveRequest;
 use BitApps\SMTP\HTTP\Requests\ConnectionTestRequest;
@@ -96,7 +97,7 @@ class ConnectionController
     public function test(ConnectionTestRequest $request)
     {
         if (!Capabilities::check('manage_options')) {
-            return Response::error([])->message(__('Unauthorized', 'bit-smtp'));
+            return AccessDenied::response();
         }
 
         try {
